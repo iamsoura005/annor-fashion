@@ -1,39 +1,25 @@
 "use client";
 
-import { useEffect } from "react";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 
 /**
- * Drives the ambient background layer with scroll position.
+ * Drives the ambient background layer with scroll position using Framer Motion's
+ * optimized scroll listener.
  *
- * Moves the gradient origin slightly slower than page content,
- * creating a subtle parallax depth effect — like light shifting in a gallery.
- *
- * Performance safe:
- * - Only fires on scroll (no rAF loop)
+ * Performance optimized:
+ * - Uses Framer Motion's global scroll observer (no extra window listener)
  * - Targets a single cached DOM element
  * - Uses GPU-composited background-position
  */
 export default function useAmbientScroll() {
-    useEffect(() => {
+    const { scrollY } = useScroll();
+
+    useMotionValueEvent(scrollY, "change", (latest) => {
         const bg = document.getElementById("ambient-bg");
         if (!bg) return;
 
-        let ticking = false;
-
-        const handleScroll = () => {
-            if (ticking) return;
-            // requestAnimationFrame batches the DOM write to the next paint
-            requestAnimationFrame(() => {
-                const scrollY = window.scrollY;
-                // 0.04 multiplier = moves very slowly relative to scroll (parallax depth)
-                const yPos = 20 + scrollY * 0.04;
-                bg.style.setProperty("--ambient-y", `${yPos}%`);
-                ticking = false;
-            });
-            ticking = true;
-        };
-
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+        // 0.04 multiplier = moves very slowly relative to scroll (parallax depth)
+        const yPos = 20 + latest * 0.04;
+        bg.style.setProperty("--ambient-y", `${yPos}%`);
+    });
 }

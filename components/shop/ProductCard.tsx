@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState, memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -23,7 +23,7 @@ interface ProductCardProps {
     product: ProductType;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+function ProductCard({ product }: ProductCardProps) {
     const [isHovered, setIsHovered] = useState(false);
     const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
     const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
@@ -129,3 +129,5 @@ export default function ProductCard({ product }: ProductCardProps) {
         </>
     );
 }
+
+export default memo(ProductCard);

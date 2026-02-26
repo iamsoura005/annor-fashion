@@ -1,9 +1,10 @@
 "use client";
 
+import React, { memo } from "react";
 import { useTheme } from "@/context/ThemeContext";
 import styles from "./ThemeSwitch.module.css";
 
-export default function ThemeSwitch() {
+function ThemeSwitch() {
     const { theme, toggleTheme } = useTheme();
     const isDark = theme === "dark";
 
@@ -18,3 +19,5 @@ export default function ThemeSwitch() {
         </button>
     );
 }
+
+export default memo(ThemeSwitch);

@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import styles from "./Hero.module.css";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import styles from "./Hero.module.css";
 import { getImageBrightness } from "@/utils/getImageBrightness";
 import { getDominantColor } from "@/utils/getDominantColor";
 import { physics, humanDelay } from "@/utils/motionTokens";
@@ -32,43 +33,28 @@ const itemVariants = {
     }),
 };
 
-
 export default function Hero() {
-    const imgRef = useRef<HTMLImageElement>(null);
-    // Default to "dark" (light text) until analyzed — avoids flash of wrong color
     const [isDarkImage, setIsDarkImage] = useState(false);
 
-    useEffect(() => {
-        const img = imgRef.current;
-        if (!img) return;
+    const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+        const img = event.currentTarget;
 
-        const analyze = () => {
-            // ── Brightness → text contrast class
-            const brightness = getImageBrightness(img);
-            setIsDarkImage(brightness < 130);
+        // Use the utility to analyze brightness
+        const brightness = getImageBrightness(img);
+        setIsDarkImage(brightness < 130);
 
-            // ── Dominant color → ambient background glow
-            // Opacity set very low (0.07) — mood, never noticeable
-            const { r, g, b } = getDominantColor(img);
-            document.documentElement.style.setProperty(
-                "--ambient-color",
-                `rgba(${r},${g},${b},0.07)`
-            );
-        };
-
-        if (img.complete && img.naturalWidth > 0) {
-            analyze();
-        } else {
-            img.addEventListener("load", analyze);
-        }
-
-        return () => img.removeEventListener("load", analyze);
-    }, []);
+        // Dominant color for ambient glow
+        const { r, g, b } = getDominantColor(img);
+        document.documentElement.style.setProperty(
+            "--ambient-color",
+            `rgba(${r},${g},${b},0.07)`
+        );
+    };
 
     const themeClass = isDarkImage ? styles.darkImage : styles.lightImage;
 
     return (
-        <section className={`${styles.heroSection} ${themeClass}`}>
+        <section className={`${styles.heroSection} ${themeClass} smoothLayer`}>
             <div className={styles.container}>
                 {/* Left Text Column — stagger cascade: headline → sub → CTA */}
                 <motion.div
@@ -116,12 +102,12 @@ export default function Hero() {
                 <div className={styles.imageColumn}>
                     <motion.div
                         className={styles.imageReveal}
-                        initial={{ height: "0%" }}
-                        animate={{ height: "100%" }}
+                        initial={{ clipPath: "inset(100% 0 0 0)" }}
+                        animate={{ clipPath: "inset(0% 0 0 0)" }}
                         transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] as any, delay: 0.2 }}
                     >
                         <motion.div
-                            className={styles.imageWrapper}
+                            className={`${styles.imageWrapper} smoothLayer`}
                             initial={{ scale: 1 }}
                             animate={{ scale: 1.05 }}
                             transition={{
@@ -131,13 +117,15 @@ export default function Hero() {
                                 repeatType: "reverse",
                             }}
                         >
-                            <img
-                                ref={imgRef}
+                            <Image
                                 src="/hero_campaign.png"
                                 alt="ANOOUR Handcrafted Womenswear"
                                 className={styles.heroImage}
-                                // crossOrigin needed for canvas pixel access on same-origin images
-                                crossOrigin="anonymous"
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 60vw"
+                                onLoad={handleImageLoad}
+                                quality={90}
                             />
                         </motion.div>
                     </motion.div>

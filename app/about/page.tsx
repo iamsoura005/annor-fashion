@@ -11,7 +11,7 @@ const reveal = {
         opacity: 1,
         y: 0,
         transition: {
-            delay: 0.1 + i * 0.12,
+            delay: 0.1 + i * physics.staggerChildren,
             duration: physics.revealDuration,
             ease: physics.ease,
         },
@@ -28,7 +28,7 @@ const lineReveal = {
 
 export default function AboutPage() {
     return (
-        <main className={styles.page}>
+        <main className={`${styles.page} smoothLayer`}>
 
             {/* ─── Hero Banner ─────────────────────────────────────── */}
             <section className={styles.heroBanner}>

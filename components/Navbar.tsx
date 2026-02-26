@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useScroll, useMotionValueEvent, useTransform, useMotionTemplate } from "framer-motion";
+import React, { useState, memo } from "react";
+import { motion, useScroll, useMotionValueEvent, useTransform } from "framer-motion";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import styles from "./Navbar.module.css";
@@ -17,10 +17,11 @@ const navLinks = [
     { name: "About", href: "/about" },
 ];
 
-export default function Navbar() {
+function Navbar() {
     const { scrollY } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
     const { wishlistItems } = useWishlist();
+    const { openCart } = useCart();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         if (latest > 50) {
@@ -43,7 +44,7 @@ export default function Navbar() {
             style={styleWithOpacity}
             initial={{ y: -100 }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] as any }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as any }}
             className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}
         >
             <div className={styles.container}>
@@ -78,7 +79,7 @@ export default function Navbar() {
                         </div>
                     </Link>
                     <ThemeSwitch />
-                    <button className={styles.ctaButton} onClick={useCart().openCart}>
+                    <button className={styles.ctaButton} onClick={openCart}>
                         Add to Wardrobe
                     </button>
                 </div>
@@ -86,3 +87,5 @@ export default function Navbar() {
         </motion.header>
     );
 }
+
+export default memo(Navbar);

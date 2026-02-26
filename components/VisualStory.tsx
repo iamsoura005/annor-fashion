@@ -76,7 +76,7 @@ export default function VisualStory() {
             <div className={styles.container}>
                 {/* Cinematic full-bleed video */}
                 <motion.div
-                    className={styles.videoContainer}
+                    className={`${styles.videoContainer} smoothLayer`}
                     initial={{ opacity: 0, scale: 0.96 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, margin: "-80px" }}
@@ -85,7 +85,7 @@ export default function VisualStory() {
                     onMouseLeave={handleMouseLeave}
                 >
                     <motion.div
-                        className={styles.parallaxWrapper}
+                        className={`${styles.parallaxWrapper} smoothLayer`}
                         style={{ y, scale }}
                     >
                         <video

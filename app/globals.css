@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+/* Fonts are now handled via next/font in layout.tsx for better performance */
 
 :root {
   /* ── Light Editorial Tokens ────────────────────────────────── */
@@ -70,13 +70,18 @@
   padding: 0;
 }
 
-html,
+html {
+  scroll-behavior: auto;
+  /* Handled by Lenis */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   /* Cinematic theme transitions — luxury feel, not a snap */
   transition:
@@ -217,4 +222,14 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* ── GPU-Accelerated Layering Utility ──────────────────────────
+   Forces the browser to handle this element on a separate GPU quad.
+   Fixes micro-stuttering on high-refresh displays and Safari. */
+.smoothLayer {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
 }

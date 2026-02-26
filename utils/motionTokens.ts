@@ -6,9 +6,10 @@
  * Consistency = realism. Realism = premium perception.
  */
 
+const isBrowser = typeof window !== "undefined";
+const isMobile = isBrowser ? window.innerWidth < 768 : false;
+
 // ── 1. Universal easing curve ────────────────────────────────────────────────
-// slow start → natural accel → soft landing
-// Used by Apple, Aesop, COS, almost every luxury digital experience
 export const physics = {
     /** Primary luxury ease — use on 95% of transitions */
     ease: [0.22, 1, 0.36, 1] as const,
@@ -19,16 +20,15 @@ export const physics = {
 
     // ── Durations ────────────────────────────────────────────────────────────
     /** Hover/micro-interactions — weighted, not instant */
-    hoverDuration: 0.45,
+    hoverDuration: isMobile ? 0.3 : 0.45,
     /** Section reveals, card entrances */
-    revealDuration: 0.7,
+    revealDuration: isMobile ? 0.45 : 0.7,
     /** Hero entrances — cinematic */
-    heroDuration: 1.2,
+    heroDuration: isMobile ? 0.9 : 1.2,
     /** Color/filter transitions — slow, luxurious */
     themeDuration: 0.6,
 
     // ── 4. Soft stop spring — simulates friction, not bounce ─────────────────
-    // stiffness 120, damping 18, mass 0.8 = natural deceleration with micro settle
     spring: {
         type: "spring",
         stiffness: 120,
@@ -46,9 +46,9 @@ export const physics = {
 
     // ── 7. Stagger — humans expect sequential, not simultaneous ──────────────
     /** Between siblings in a list (title → body → button) */
-    staggerChildren: 0.08,
+    staggerChildren: isMobile ? 0.05 : 0.08,
     /** Delay between parent appearing and children starting */
-    delayChildren: 0.1,
+    delayChildren: isMobile ? 0.08 : 0.1,
 } as const;
 
 // ── Theme-adaptive durations (dark = slower = cinematic) ─────────────────────
@@ -67,24 +67,19 @@ export type MotionKey = keyof typeof motionDurations;
 
 /**
  * Returns the correct duration for the current theme.
- * Falls back to "light" if theme is undefined (SSR safety).
  */
 export function getMotionDuration(
     theme: "light" | "dark" | undefined,
     key: MotionKey = "default"
 ): number {
     const t = theme ?? "light";
-    return motionDurations[key][t];
+    const duration = motionDurations[key][t];
+    return isMobile ? duration * 0.75 : duration; // Snappier on mobile
 }
 
-// ── 10. Micro-randomness — removes robotic perfect symmetry ──────────────────
-/**
- * Returns a tiny random delay offset (±15ms max).
- * Makes staggered lists feel human, not mechanical.
- * Use sparingly — only on lists of 3+ items.
- */
+// ── 10. Micro-randomness ────────────────────────────────────────────────────
 export function humanDelay(base: number = 0): number {
-    return base + (Math.random() * 0.03 - 0.015);
+    return isMobile ? base : base + (Math.random() * 0.03 - 0.015);
 }
 
 // Keep eases export for backward compatibility
