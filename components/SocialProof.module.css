@@ -1,0 +1,110 @@
+.section {
+    padding: var(--section-padding);
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+/* Press Logos */
+.pressLogos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    opacity: 0.5;
+}
+
+@media (min-width: 768px) {
+    .pressLogos {
+        gap: 5rem;
+    }
+}
+
+.logoItem {
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Testimonials */
+.testimonials {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+}
+
+@media (min-width: 768px) {
+    .testimonials {
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+    }
+}
+
+.testimonialCard {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.quote {
+    font-family: var(--font-editorial);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    font-style: italic;
+    position: relative;
+}
+
+.quote::before {
+    content: '“';
+    position: absolute;
+    left: -1rem;
+    top: -0.5rem;
+    font-size: 2rem;
+    opacity: 0.2;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-editorial);
+    font-size: 1.2rem;
+}
+
+.authorInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.name {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.city {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}

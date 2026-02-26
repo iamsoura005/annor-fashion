@@ -1,0 +1,194 @@
+.storySection {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 6rem 2rem 10rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Intro Text */
+.introContainer {
+    max-width: 600px;
+    text-align: center;
+    margin-bottom: 8rem;
+}
+
+.introText {
+    font-family: var(--font-sans);
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+}
+
+/* Links */
+.viewPieceLink {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background-color: rgba(17, 17, 17, 0);
+    transition: background-color 0.4s ease;
+    z-index: 10;
+}
+
+.viewPieceLink span {
+    opacity: 0;
+    color: var(--bg-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--bg-primary);
+    padding-bottom: 2px;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+}
+
+.viewPieceLink:hover {
+    background-color: rgba(17, 17, 17, 0.2);
+}
+
+.viewPieceLink:hover span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Sequence A: Full Width */
+.sequenceA {
+    width: 100%;
+    margin-bottom: 8rem;
+}
+
+.fullImageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    /* Cinematic widescreen */
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 1.5s ease-out;
+}
+
+/* Micro-zoom on hover to suggest interactivity */
+.fullImageWrapper:hover .image,
+.asymLeft:hover .image,
+.asymRight:hover .image {
+    transform: scale(1.02);
+}
+
+/* Sequence B: Asymmetrical Layout */
+.sequenceB {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10rem;
+    gap: 4rem;
+}
+
+.asymLeft {
+    position: relative;
+    width: 55%;
+    aspect-ratio: 3 / 4;
+    /* Portrait */
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.asymRight {
+    position: relative;
+    width: 35%;
+    aspect-ratio: 4 / 5;
+    background-color: var(--bg-secondary);
+    margin-top: 15%;
+    /* Offset to create asymmetry */
+    overflow: hidden;
+}
+
+/* Quotes */
+.quoteContainer {
+    margin: 6rem 0 10rem;
+    text-align: center;
+    max-width: 800px;
+}
+
+.quote {
+    font-family: var(--font-editorial);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+/* CTA */
+.ctaContainer {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.ctaTitle {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+}
+
+.ctaBtn {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.ctaBtn:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    transform: scale(1.02);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sequenceA {
+        margin-bottom: 5rem;
+    }
+
+    .fullImageWrapper {
+        aspect-ratio: 4 / 5;
+        /* More portrait logic on mobile */
+    }
+
+    .sequenceB {
+        flex-direction: column;
+        gap: 2rem;
+        margin-bottom: 6rem;
+    }
+
+    .asymLeft,
+    .asymRight {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .quoteContainer {
+        margin: 4rem 0 6rem;
+    }
+}

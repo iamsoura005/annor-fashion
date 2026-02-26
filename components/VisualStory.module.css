@@ -1,0 +1,164 @@
+.section {
+    padding: var(--section-padding);
+    background-color: var(--bg-primary);
+    overflow: hidden;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* ── Video container ─────────────────────────────────────── */
+.videoContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: #0a0a0a;
+    overflow: hidden;
+    border-radius: 2px;
+    cursor: none;
+}
+
+/* parallax shell — slightly oversized so translate doesn't show edges */
+.parallaxWrapper {
+    width: 100%;
+    height: 120%;
+    position: absolute;
+    top: -10%;
+    left: 0;
+    will-change: transform;
+}
+
+/* ── Actual <video> ──────────────────────────────────────── */
+.cinemaVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    /* subtle brightness tweak for luxury feel */
+    filter: brightness(0.88) contrast(1.06) saturate(1.1);
+    transition: filter 0.6s ease;
+}
+
+.videoContainer:hover .cinemaVideo {
+    filter: brightness(0.75) contrast(1.1) saturate(1.15);
+}
+
+/* ── Cinematic letterbox bars ────────────────────────────── */
+.letterboxTop,
+.letterboxBottom {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #000;
+    z-index: 4;
+    transition: height 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+}
+
+.letterboxTop {
+    top: 0;
+}
+
+.letterboxBottom {
+    bottom: 0;
+}
+
+.videoContainer:hover .letterboxTop,
+.videoContainer:hover .letterboxBottom {
+    height: 4%;
+}
+
+/* ── Vignette ────────────────────────────────────────────── */
+.vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* ── Hover label ─────────────────────────────────────────── */
+.hoverLabel {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ── Mute toggle ─────────────────────────────────────────── */
+.muteToggle {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.3s ease, transform 0.2s ease;
+    opacity: 0;
+    transition: opacity 0.4s ease, background 0.3s ease;
+}
+
+.videoContainer:hover .muteToggle {
+    opacity: 1;
+}
+
+.muteToggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.08);
+}
+
+/* ── Supporting bullet row ───────────────────────────────── */
+.supportingContent {
+    display: flex;
+    justify-content: center;
+}
+
+.bulletPoints {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.bulletPoints li {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    position: relative;
+}
+
+.bulletPoints li:not(:last-child)::after {
+    content: '·';
+    position: absolute;
+    right: -1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+}

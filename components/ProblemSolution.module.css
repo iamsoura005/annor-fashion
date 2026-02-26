@@ -1,0 +1,98 @@
+.section {
+    padding: var(--section-padding);
+    background-color: var(--bg-secondary);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.comparisonGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .comparisonGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+}
+
+.cardOld,
+.cardNew {
+    padding: 3rem 2.5rem;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.cardOld {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.cardNew {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.cardTitle {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.cardNew .cardTitle {
+    border-bottom-color: rgba(245, 243, 240, 0.2);
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.iconX {
+    min-width: 18px;
+    color: #a8a8a8;
+    margin-top: 2px;
+}
+
+.iconCheck {
+    min-width: 18px;
+    color: #E8E5E1;
+    margin-top: 2px;
+}

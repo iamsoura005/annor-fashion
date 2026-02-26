@@ -1,0 +1,84 @@
+.page {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    padding: 4rem 2rem 6rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 6.5fr 3.5fr;
+    /* 65/35 exact desktop split */
+    gap: 6rem;
+    /* Wide luxury spacing between columns */
+}
+
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+    padding-right: 2rem;
+}
+
+.stepContainer {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    /* Preserve bounds during cross-fading */
+}
+
+.rightColumn {
+    position: relative;
+    /* CheckoutSummary has position: sticky */
+}
+
+.confirmationWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+/* Tablet / Smaller Desktop */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 6fr 4fr;
+        gap: 3rem;
+    }
+
+    .leftColumn {
+        padding-right: 0;
+    }
+}
+
+/* Mobile: Single Column Stack */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        display: flex;
+        flex-direction: column-reverse;
+        /* Form on top, summary on bottom, or preserve flow */
+    }
+
+    /* Actually, typical UX is summary at top on mobile inside an accordion, 
+     or at bottom. Let's stack naturally: Form first, Summary below */
+    .grid {
+        flex-direction: column;
+    }
+
+    .main {
+        padding: 2rem 1.5rem 4rem;
+    }
+
+    .stepContainer {
+        min-height: auto;
+    }
+}

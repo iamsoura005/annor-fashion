@@ -1,0 +1,131 @@
+.card {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    will-change: transform, opacity;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100px;
+    height: 125px;
+    /* Keeps aspect slightly vertical/editorial */
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out-expo);
+}
+
+.card:hover .image {
+    transform: scale(1.03);
+    /* Soft luxury hover zoom */
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    padding: 0.25rem 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.name {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.removeBtn {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.removeBtn:hover {
+    color: var(--text-primary);
+    /* Text fade hover (no red warnings) */
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.size {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.price {
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-top: 0.25rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.quantityPicker {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    height: 32px;
+}
+
+.qtyBtn {
+    background: none;
+    border: none;
+    width: 32px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.qtyBtn:hover:not(:disabled) {
+    background-color: rgba(17, 17, 17, 0.05);
+}
+
+.qtyBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.qtyValue {
+    font-size: 0.85rem;
+    width: 24px;
+    text-align: center;
+}

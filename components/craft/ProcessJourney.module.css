@@ -1,0 +1,108 @@
+.journeySection {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 8rem 2rem 10rem;
+}
+
+.introContainer {
+    max-width: 700px;
+    margin: 0 auto 10rem;
+    text-align: center;
+}
+
+.introText {
+    font-family: var(--font-sans);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.8;
+}
+
+.stepsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12rem;
+    /* Extreme vertical pacing between steps */
+}
+
+.stepRow {
+    display: flex;
+    align-items: center;
+    gap: 6rem;
+}
+
+.rowEven {
+    flex-direction: row;
+}
+
+.rowOdd {
+    flex-direction: row-reverse;
+}
+
+.imageCol {
+    flex: 1;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.image {
+    object-fit: cover;
+}
+
+.textCol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 2rem;
+}
+
+.stepNumber {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+}
+
+.stepTitle {
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.stepDescription {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 450px;
+}
+
+@media (max-width: 900px) {
+    .stepsContainer {
+        gap: 8rem;
+    }
+
+    .stepRow {
+        flex-direction: column !important;
+        gap: 4rem;
+    }
+
+    .textCol {
+        padding: 0;
+        align-items: center;
+        text-align: center;
+    }
+}

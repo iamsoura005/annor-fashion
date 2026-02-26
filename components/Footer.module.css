@@ -1,0 +1,105 @@
+.footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 6rem 0 3rem 0;
+    font-family: var(--font-sans);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.topSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .topSection {
+        flex-direction: row;
+    }
+}
+
+.brandInfo {
+    max-width: 300px;
+}
+
+.logo {
+    font-family: var(--font-editorial);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.description {
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+.linksGrid {
+    display: flex;
+    gap: 4rem;
+}
+
+.linkColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.columnTitle {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+}
+
+.linkColumn a {
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.linkColumn a:hover {
+    opacity: 1;
+}
+
+.bottomSection {
+    padding-top: 3rem;
+    border-top: 1px solid rgba(245, 243, 240, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+@media (min-width: 768px) {
+    .bottomSection {
+        flex-direction: row;
+    }
+}
+
+.legalLinks {
+    display: flex;
+    gap: 2rem;
+}
+
+.legalLinks a:hover {
+    text-decoration: underline;
+}

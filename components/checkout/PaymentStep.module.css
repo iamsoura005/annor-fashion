@@ -1,0 +1,218 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.header {
+    margin-bottom: 1rem;
+}
+
+.backBtn {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.backBtn:hover {
+    color: var(--text-primary);
+}
+
+.title {
+    font-family: var(--font-editorial);
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.paymentTabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid #EAEAEA;
+}
+
+.tab {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    padding-left: 0;
+    padding-right: 2rem;
+}
+
+.activeTab {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+    font-weight: 400;
+}
+
+.paymentContent {
+    min-height: 250px;
+    /* Prevent layout shift jumping between methods */
+}
+
+.cardForm,
+.upiForm,
+.nbForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.upiInstructions,
+.nbInstructions {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    font-weight: 300;
+}
+
+/* Reused Floating Label Logic from DeliveryStep */
+.formRow {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.formRow>* {
+    flex: 1;
+}
+
+.inputWrapper {
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid #EAEAEA;
+    transition: border-color 0.3s ease;
+}
+
+.inputWrapper:focus-within {
+    border-bottom-color: var(--text-primary);
+}
+
+.input {
+    width: 100%;
+    padding: 1.5rem 0 0.5rem;
+    background: transparent;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.label {
+    position: absolute;
+    top: 1.2rem;
+    left: 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    font-weight: 300;
+}
+
+.input:focus~.label,
+.input:not(:placeholder-shown)~.label {
+    top: 0;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+}
+
+
+/* Actions Container */
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.payBtn {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    font-family: var(--font-sans);
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.payBtn:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(17, 17, 17, 0.15);
+}
+
+.processingBtn {
+    background-color: #333;
+    cursor: wait;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.reassuranceText {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Global processing overlay */
+.processingOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(245, 243, 240, 0.4);
+    /* F5F3F0 with opacity */
+    backdrop-filter: blur(2px);
+    z-index: 100;
+    pointer-events: all;
+}

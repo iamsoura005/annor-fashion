@@ -1,0 +1,130 @@
+.section {
+    padding: var(--section-padding);
+    background-color: var(--bg-secondary);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.pricingGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .pricingGrid {
+        grid-template-columns: 1fr 1.1fr 1fr;
+        gap: 2rem;
+    }
+}
+
+.card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlightCard {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    padding: 4rem 2rem;
+}
+
+.cardHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1.5rem;
+}
+
+.highlightCard .cardHeader {
+    border-bottom-color: rgba(245, 243, 240, 0.2);
+}
+
+.catTitle {
+    font-family: var(--font-editorial);
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.catRange {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+}
+
+.catDesc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 300;
+    opacity: 0.8;
+    flex-grow: 1;
+    /* push button down */
+}
+
+.btnWrapper {
+    margin-top: 1rem;
+}
+
+.btn {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.25s var(--ease-smooth);
+}
+
+.btnGhost {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+
+.btnGhost:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btnPrimary {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-primary);
+}
+
+.btnPrimary:hover {
+    background-color: transparent;
+    color: var(--bg-primary);
+}

@@ -1,0 +1,154 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.imageLink {
+    width: 100%;
+    display: block;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    /* Editorial portrait crop */
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease;
+}
+
+.imageSecondary {
+    opacity: 0;
+}
+
+/* Hover effects */
+.card:hover .image {
+    transform: scale(1.04);
+    /* Exact 1.04x constraint as requested */
+}
+
+.imageFadeOut {
+    opacity: 0;
+}
+
+.imageFadeIn {
+    opacity: 1;
+}
+
+/* Wishlist Floating Action */
+.wishlistBtn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.wishlistBtn:hover {
+    transform: scale(1.1);
+}
+
+.wishlistActive {
+    animation: heartPop 0.3s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Quick View Floating Action */
+.quickViewBtn {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(245, 243, 240, 0.95);
+    /* Soft Ivory Match */
+    color: var(--text-primary);
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.8rem 1.5rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.quickViewBtn:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    transform: translateX(-50%) scale(1.02);
+    /* Must translate X to keep centered */
+}
+
+/* Meta Data */
+.metaLink {
+    text-decoration: none;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    /* 450ms custom ease duration matching audit */
+}
+
+.metaHovered {
+    transform: translateY(-4px);
+    /* Moves title gently up by 4px */
+}
+
+.productName {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    /* Reduced per audit */
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.productDescriptor {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+.price {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-price);
+    /* Softer grey per audit */
+    margin-top: 0.1rem;
+}

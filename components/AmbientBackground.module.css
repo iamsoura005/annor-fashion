@@ -1,0 +1,42 @@
+/* ── Ambient Background Layer ─────────────────────────────────────────────────
+   Fixed behind all content. Reacts to:
+   1. --ambient-color  (hero image dominant color, set by Hero.tsx via JS)
+   2. --ambient-y      (scroll position, set by useAmbientScroll hook)
+   3. [data-theme]     (dark mode mood shift)
+   -------------------------------------------------------------------------- */
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    /* GPU compositing hint — only background position changes */
+    will-change: background-position;
+    transform: translateZ(0);
+
+    /*
+      Two-layer gradient:
+      · Inner: image color tint glow (very subtle — 0.06 opacity)
+      · Outer: always transparent to edge
+
+      --ambient-color: injected by Hero.tsx after image analysis
+      --ambient-y:     injected by useAmbientScroll hook on scroll
+    */
+    background:
+        radial-gradient(circle at 50% var(--ambient-y, 20%),
+            var(--ambient-color, rgba(245, 243, 240, 0.05)),
+            transparent 65%);
+
+    transition:
+        background-color 1.2s ease,
+        opacity 1.2s ease;
+}
+
+/* ── Dark mode: softer, more cinematic glow ──────────────────────────────── */
+[data-theme="dark"] .ambient {
+    background:
+        radial-gradient(circle at 50% var(--ambient-y, 25%),
+            var(--ambient-color, rgba(255, 255, 255, 0.025)),
+            transparent 65%);
+}

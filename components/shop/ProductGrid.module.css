@@ -1,0 +1,122 @@
+.wrapper {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 2rem 8rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem 3rem;
+    /* Large luxury spacing */
+    width: 100%;
+}
+
+.storyInsert {
+    margin: 8rem 0;
+    padding: 6rem 2rem;
+    background-color: var(--bg-secondary);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.storyContent {
+    max-width: 600px;
+}
+
+.storyTitle {
+    font-family: var(--font-editorial);
+    font-size: 2.2rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.storyText {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.loadMoreWrapper {
+    margin-top: 6rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.loadMoreBtn {
+    background: none;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1.2rem 3rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.loadMoreBtn:hover:not(:disabled) {
+    border-color: var(--text-primary);
+    transform: scale(1.02);
+}
+
+.loadMoreBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Responsive Editorial Adjustments */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 4rem 1.5rem;
+        /* Increased vertical spacing */
+    }
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5rem 2.5rem;
+        /* Increased */
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6rem 3.5rem;
+        /* Massive luxury breathing room */
+    }
+}
+
+@media (max-width: 640px) {
+    .wrapper {
+        padding: 2rem 1rem 6rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* Stay 2 columns even on small mobile as requested */
+        gap: 2rem 1rem;
+    }
+
+    .storyInsert {
+        margin: 5rem 0;
+        padding: 4rem 1.5rem;
+    }
+
+    .storyTitle {
+        font-size: 1.8rem;
+    }
+}

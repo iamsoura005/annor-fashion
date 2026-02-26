@@ -1,0 +1,207 @@
+.portal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    /* Above everything */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Slide up from bottom on mobile */
+}
+
+@media (min-width: 768px) {
+    .portal {
+        align-items: center;
+        /* Center on desktop */
+    }
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(28, 28, 28, 0.4);
+    /* Softer black backdrop per audit */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    background-color: var(--bg-primary);
+    /* Soft warmer ivory */
+    border-radius: 12px 12px 0 0;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 768px) {
+    .modal {
+        border-radius: 4px;
+        /* Sharper edges on desktop */
+        max-height: 85vh;
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+    font-family: var(--font-editorial);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+.closeBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s var(--ease-smooth);
+}
+
+.closeBtn:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+.content {
+    padding: 2.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    /* Massive breathing room inside modal */
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sectionTitle {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.text {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.modelInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    border-radius: 2px;
+}
+
+.modelInfo strong {
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-right: 0.5rem;
+}
+
+.tableRef {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.table th,
+.table td {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+.table th {
+    font-weight: 400;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+}
+
+.table td:first-child {
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+.measuringNote {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 1.5rem;
+}
+
+.reassurance {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+
+.reassurance p {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.contactLink {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 400;
+    align-self: center;
+    transition: opacity 0.3s ease;
+}
+
+.contactLink:hover {
+    opacity: 0.6;
+}

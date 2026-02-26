@@ -1,0 +1,198 @@
+.header {
+    /* ── Light Mode Base (Transparent at Top) ── */
+    --nav-bg-rgb: 11, 11, 12;
+    /* NavBar will become Black on scroll */
+    --nav-text: var(--text-primary);
+    /* Dark text (#1C1C1C) against light page bg */
+    --nav-btn-bg: var(--text-primary);
+    /* Dark button background */
+    --nav-btn-text: var(--bg-primary);
+    /* Light button text */
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    /* --nav-bg-alpha is injected dynamically by Framer Motion in Navbar.tsx (0 to 0.9) */
+    background-color: rgba(var(--nav-bg-rgb), var(--nav-bg-alpha, 0));
+    border-bottom: 1px solid rgba(243, 243, 243, calc(var(--nav-bg-alpha, 0) * 0.1));
+    transition: background-color 0.1s linear, border-color 0.1s linear, --nav-text 0.6s ease;
+}
+
+.header.scrolled {
+    /* ── Light Mode Scrolled (Solid Black Navbar) ── */
+    --nav-text: #f3f3f3;
+    /* Light text against black navbar */
+    --nav-btn-bg: #f3f3f3;
+    /* Light button background */
+    --nav-btn-text: #0b0b0c;
+    /* Dark button text */
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* ── Dark Mode ──────────────────────────────────────────────────────────── */
+[data-theme="dark"] .header {
+    /* ── Dark Mode Base (Transparent at Top) ── */
+    --nav-bg-rgb: 247, 245, 242;
+    /* NavBar will become Off-white on scroll */
+    --nav-text: var(--text-primary);
+    /* Light text (#f3f3f3) against dark page bg */
+    --nav-btn-bg: var(--text-primary);
+    /* Light button background */
+    --nav-btn-text: #0b0b0c;
+    /* Dark button text */
+
+    border-bottom: 1px solid rgba(28, 28, 28, calc(var(--nav-bg-alpha, 0) * 0.1));
+}
+
+[data-theme="dark"] .header.scrolled {
+    /* ── Dark Mode Scrolled (Solid Off-white Navbar) ── */
+    --nav-text: #1C1C1C;
+    /* Dark text against off-white navbar */
+    --nav-btn-bg: #1C1C1C;
+    /* Dark button background */
+    --nav-btn-text: #F7F5F2;
+    /* Light button text */
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-editorial);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--nav-text);
+    text-transform: uppercase;
+    transform-origin: left center;
+    transition: color 0.6s ease;
+}
+
+.navLinks {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .navLinks {
+        display: flex;
+        gap: 2.5rem;
+        align-items: center;
+    }
+}
+
+.link {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--nav-text);
+    position: relative;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 0;
+    transition: color 0.6s ease;
+}
+
+.underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--nav-text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.6s ease;
+}
+
+.link:hover .underline {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.ctaContainer {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.wishlistNavBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--nav-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.6s ease;
+    text-decoration: none;
+}
+
+.wishlistNavBtn:hover {
+    transform: scale(1.05);
+    opacity: 0.7;
+}
+
+.wishlistBadge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--nav-text);
+    color: var(--nav-btn-text, var(--bg-primary));
+    font-size: 0.65rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(25%, -25%);
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.wishlistProxy {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ctaButton {
+    background-color: var(--nav-btn-bg);
+    color: var(--nav-btn-text);
+    padding: 0.8rem 1.6rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.25s ease, background-color 0.6s ease, color 0.6s ease;
+    will-change: transform, box-shadow;
+    border: none;
+}
+
+.ctaButton:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ctaButton:active {
+    transform: scale(0.98);
+}

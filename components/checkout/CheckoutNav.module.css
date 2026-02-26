@@ -1,0 +1,44 @@
+.header {
+    width: 100%;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-primary);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logoContainer {
+    text-decoration: none;
+}
+
+.logo {
+    font-family: var(--font-editorial);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+}
+
+.secureBadge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.icon {
+    opacity: 0.8;
+}

@@ -1,0 +1,65 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.faqSection {
+    padding: 4rem 2rem;
+    background-color: var(--bg-primary);
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.faqHeader {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.title {
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 300;
+}
+
+.finalCta {
+    padding: var(--section-padding);
+    background-color: var(--bg-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ctaContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.headline {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    font-weight: 300;
+    color: var(--text-primary);
+}
+
+.ctaButton {
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.ctaButton:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    transform: scale(1.02);
+}

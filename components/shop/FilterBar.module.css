@@ -1,0 +1,108 @@
+.wrapper {
+    position: sticky;
+    top: 90px;
+    /* Below global navbar */
+    width: 100%;
+    background-color: var(--bg-primary);
+    z-index: 40;
+    transition: box-shadow 0.3s ease;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid transparent;
+}
+
+.stickyActive {
+    border-bottom-color: var(--border-subtle);
+    background-color: rgba(245, 243, 240, 0.95);
+    backdrop-filter: blur(8px);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.leftFilters {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.filterBtn {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+}
+
+.filterBtn:hover {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+}
+
+.rightFilters {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.sortLabel {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+}
+
+.sortBtn {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+}
+
+.sortBtn:hover,
+.activeSort {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .leftFilters {
+        gap: 1.5rem;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 0.5rem;
+        scroll-scrollbar-width: none;
+    }
+
+    .leftFilters::-webkit-scrollbar {
+        display: none;
+    }
+}
